@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { ArrowRight, Play } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const backgrounds = [
   {
@@ -137,24 +138,24 @@ export default function Hero() {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <motion.button
+            <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-8 py-4 bg-white text-black font-bold rounded-full flex items-center gap-2 group transition-all"
             >
-              Iniciar Crescimento
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </motion.button>
-            <motion.button
+              <Link to="/contacto" className="px-8 py-4 bg-white text-black font-bold rounded-full flex items-center gap-2 group transition-all">
+                Iniciar Crescimento
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </motion.div>
+            <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => document.getElementById('videos')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-8 py-4 glass text-white font-bold rounded-full flex items-center gap-2 group"
             >
-              <Play className="w-5 h-5 fill-white" />
-              Ver Reel
-            </motion.button>
+              <Link to="/videos" className="px-8 py-4 glass text-white font-bold rounded-full flex items-center gap-2 group">
+                <Play className="w-5 h-5 fill-white" />
+                Ver Reel
+              </Link>
+            </motion.div>
           </div>
         </motion.div>
       </div>

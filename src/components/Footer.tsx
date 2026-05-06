@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Instagram, Facebook, Youtube, Linkedin, ArrowUp } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Logo from './Logo';
 
 export default function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
+  const navigate = useNavigate();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -13,12 +14,9 @@ export default function Footer() {
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (newsletterEmail) {
-      // Small delay to allow the navigation to #contacto
-      window.location.hash = 'contacto';
-      // Store email in sessionStorage to be picked up by Contact component
       sessionStorage.setItem('prefillEmail', newsletterEmail);
-      // Trigger a custom event to notify Contact component if it's already mounted
       window.dispatchEvent(new CustomEvent('prefillEmailUpdate', { detail: newsletterEmail }));
+      navigate('/contacto');
     }
   };
 
@@ -53,11 +51,11 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-bold uppercase tracking-widest mb-8">Links Rápidos</h4>
             <ul className="space-y-4">
-              <li><a href="#inicio" className="text-white/50 hover:text-white transition-colors">Início</a></li>
-              <li><a href="#servicos" className="text-white/50 hover:text-white transition-colors">Serviços</a></li>
-              <li><a href="#porque-nos" className="text-white/50 hover:text-white transition-colors">Porquê Nós</a></li>
-              <li><a href="#processo" className="text-white/50 hover:text-white transition-colors">Nosso Processo</a></li>
-              <li><a href="#contacto" className="text-white/50 hover:text-white transition-colors">Contacto</a></li>
+              <li><Link to="/" className="text-white/50 hover:text-white transition-colors">Início</Link></li>
+              <li><Link to="/servicos" className="text-white/50 hover:text-white transition-colors">Serviços</Link></li>
+              <li><Link to="/sobre" className="text-white/50 hover:text-white transition-colors">Sobre</Link></li>
+              <li><Link to="/processo" className="text-white/50 hover:text-white transition-colors">Nosso Processo</Link></li>
+              <li><Link to="/contacto" className="text-white/50 hover:text-white transition-colors">Contacto</Link></li>
             </ul>
           </div>
 

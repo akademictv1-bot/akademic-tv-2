@@ -1,39 +1,32 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Menu, X, Instagram, Facebook, Youtube, Linkedin } from 'lucide-react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import Logo from './Logo';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { scrollY } = useScroll();
-  const navigate = useNavigate();
   const location = useLocation();
+  const isHome = location.pathname === '/';
   const backgroundColor = useTransform(scrollY, [0, 100], ['rgba(0,0,0,0)', 'rgba(0,0,0,0.8)']);
   const backdropBlur = useTransform(scrollY, [0, 100], ['blur(0px)', 'blur(12px)']);
 
   const navLinks = [
-    { name: 'Início', href: '#inicio' },
-    { name: 'Serviços', href: '#servicos' },
-    { name: 'Porquê Nós', href: '#porque-nos' },
-    { name: 'Processo', href: '#processo' },
-    { name: 'Contacto', href: '#contacto' },
+    { name: 'Início', to: '/' },
+    { name: 'Serviços', to: '/servicos' },
+    { name: 'Sobre', to: '/sobre' },
+    { name: 'Processo', to: '/processo' },
+    { name: 'Vídeos', to: '/videos' },
+    { name: 'Contacto', to: '/contacto' },
   ];
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (location.pathname !== '/') {
-      e.preventDefault();
-      navigate('/');
-      setTimeout(() => {
-        const element = document.querySelector(href);
-        element?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    }
-  };
 
   return (
     <motion.nav 
-      style={{ backgroundColor, backdropBlur }}
+      style={{
+        backgroundColor: isHome ? backgroundColor : 'rgba(0,0,0,0.88)',
+        backdropBlur: isHome ? backdropBlur : 'blur(12px)',
+      }}
       className="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-white/5"
     >
       <div className="container mx-auto px-6 h-20 flex items-center justify-between">
@@ -45,21 +38,22 @@ export default function Navbar() {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a 
+            <NavLink 
               key={link.name} 
-              href={link.href} 
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="text-sm font-medium text-white/70 hover:text-white transition-colors"
+              to={link.to}
+              className={({ isActive }) =>
+                `text-sm font-medium transition-colors ${isActive ? 'text-[#f27d26]' : 'text-white/70 hover:text-white'}`
+              }
             >
               {link.name}
-            </a>
+            </NavLink>
           ))}
-          <button
-            onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
+          <Link
+            to="/contacto"
             className="px-6 py-2 bg-white text-black text-sm font-bold rounded-full hover:bg-[#f27d26] hover:text-white transition-all"
           >
             Falar Connosco
-          </button>
+          </Link>
         </div>
 
         {/* Mobile Toggle */}
@@ -76,17 +70,18 @@ export default function Navbar() {
           className="absolute top-20 left-0 w-full bg-black/95 backdrop-blur-xl border-b border-white/10 md:hidden flex flex-col p-6 gap-6"
         >
           {navLinks.map((link) => (
-            <a 
+            <NavLink 
               key={link.name} 
-              href={link.href} 
-              onClick={(e) => {
-                handleNavClick(e, link.href);
+              to={link.to}
+              onClick={() => {
                 setIsOpen(false);
               }}
-              className="text-2xl font-bold hover:text-[#f27d26]"
+              className={({ isActive }) =>
+                `text-2xl font-bold transition-colors ${isActive ? 'text-[#f27d26]' : 'hover:text-[#f27d26]'}`
+              }
             >
               {link.name}
-            </a>
+            </NavLink>
           ))}
           <div className="flex gap-6 mt-4">
             <a href="https://www.instagram.com/akademictv1/" target="_blank" rel="noreferrer" className="hover:text-white transition-all">

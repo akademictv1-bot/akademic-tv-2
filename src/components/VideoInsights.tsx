@@ -24,7 +24,7 @@ const videos = [
 
 export default function VideoInsights() {
   return (
-    <section id="videos" className="py-24 bg-zinc-950 relative overflow-hidden">
+    <section id="videos" className="py-20 md:py-24 bg-zinc-950 relative overflow-hidden">
       {/* Decorative background element */}
       <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#f27d26]/5 to-transparent pointer-events-none" />
 

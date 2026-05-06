@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2, TrendingUp, Zap, Target } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const benefits = [
   { icon: <Target className="w-5 h-5" />, text: "Resultados Focados" },
@@ -64,15 +65,15 @@ export default function CTA() {
           </div>
 
           <div className="flex justify-center w-full max-w-sm mx-auto">
-            <motion.button
+            <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
-              className="w-full px-12 py-5 bg-[#f27d26] text-white font-black rounded-3xl flex items-center justify-center gap-3 shadow-[0_20px_50px_rgba(242,125,38,0.3)] hover:shadow-[0_20px_50px_rgba(242,125,38,0.5)] transition-all"
             >
-              Pedir Orçamento
-              <ArrowUpRight className="w-6 h-6" />
-            </motion.button>
+              <Link to="/contacto" className="w-full px-12 py-5 bg-[#f27d26] text-white font-black rounded-3xl flex items-center justify-center gap-3 shadow-[0_20px_50px_rgba(242,125,38,0.3)] hover:shadow-[0_20px_50px_rgba(242,125,38,0.5)] transition-all">
+                Pedir Orçamento
+                <ArrowUpRight className="w-6 h-6" />
+              </Link>
+            </motion.div>
           </div>
         </div>
 

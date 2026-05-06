@@ -25,8 +25,8 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="processo" className="py-24 bg-black relative">
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+    <section id="processo" className="py-20 md:py-24 bg-zinc-50 text-zinc-950 relative">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-zinc-200 to-transparent" />
       
       <div className="container mx-auto px-6">
         <div className="text-center mb-20">
@@ -42,9 +42,9 @@ export default function Process() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="relative p-8 glass rounded-[2rem] group h-full flex flex-col"
+              className="relative p-6 md:p-8 bg-white border border-zinc-200 rounded-[2rem] group h-full flex flex-col hover:border-[#f27d26]/40 transition-colors"
             >
-              <span className="text-6xl font-black text-white/5 absolute -top-4 -right-4 transition-all group-hover:text-[#f27d26]/10">
+              <span className="text-6xl font-black text-zinc-100 absolute -top-4 -right-4 transition-all group-hover:text-[#f27d26]/10">
                 {step.number}
               </span>
               <div className="mt-8">
@@ -52,7 +52,7 @@ export default function Process() {
                   <span className="w-8 h-1 bg-[#f27d26] rounded-full" />
                   {step.title}
                 </h3>
-                <p className="text-white/60 leading-relaxed">
+                <p className="text-zinc-600 leading-relaxed">
                   {step.description}
                 </p>
               </div>

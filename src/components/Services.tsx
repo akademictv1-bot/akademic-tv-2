@@ -48,14 +48,14 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="servicos" className="py-24 bg-black relative">
+    <section id="servicos" className="py-20 md:py-24 bg-zinc-50 text-zinc-950 relative">
       <div className="container mx-auto px-6">
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12 md:mb-16">
           <span className="text-[#f27d26] font-bold tracking-widest uppercase text-xs">O que fazemos</span>
           <h2 className="text-4xl md:text-6xl font-bold mt-4 mb-6 text-display">
             Serviços de Elite para <br /> Marcas Ambiciosas
           </h2>
-          <p className="text-white/60 text-lg">
+          <p className="text-zinc-600 text-base md:text-lg leading-relaxed">
             Combinamos criatividade moçambicana com padrões internacionais para entregar resultados que transformam o seu balancete.
           </p>
         </div>
@@ -68,25 +68,25 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="p-8 glass rounded-3xl group hover:border-[#f27d26]/50 transition-all"
+              className="p-6 md:p-8 bg-white border border-zinc-200 rounded-3xl group hover:border-[#f27d26]/50 hover:shadow-xl hover:shadow-zinc-200/70 transition-all"
             >
-              <div className="mb-6 p-4 bg-white/5 rounded-2xl w-fit group-hover:scale-110 transition-transform">
+              <div className="mb-6 p-4 bg-[#f27d26]/10 rounded-2xl w-fit group-hover:scale-110 transition-transform">
                 {service.icon}
               </div>
               <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
               
               <div className="space-y-4">
                 <div>
-                  <p className="text-xs font-bold uppercase text-white/40 mb-1">Problema</p>
-                  <p className="text-sm text-white/70 italic">"{service.problem}"</p>
+                  <p className="text-xs font-bold uppercase text-zinc-400 mb-1">Problema</p>
+                  <p className="text-sm text-zinc-600 italic">"{service.problem}"</p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase text-white/40 mb-1">Solução</p>
-                  <p className="text-sm text-white/90">{service.solution}</p>
+                  <p className="text-xs font-bold uppercase text-zinc-400 mb-1">Solução</p>
+                  <p className="text-sm text-zinc-800">{service.solution}</p>
                 </div>
-                <div className="pt-4 border-t border-white/5">
+                <div className="pt-4 border-t border-zinc-100">
                   <p className="text-xs font-bold uppercase text-[#f27d26] mb-1">Resultado</p>
-                  <p className="text-sm font-bold text-white">{service.outcome}</p>
+                  <p className="text-sm font-bold text-zinc-950">{service.outcome}</p>
                 </div>
               </div>
             </motion.div>

@@ -27,7 +27,7 @@ const highlights = [
 
 export default function SocialProof() {
   return (
-    <section className="py-16 md:py-20 bg-zinc-950 border-y border-white/5">
+    <section className="py-16 md:py-20 bg-white text-zinc-950 border-y border-zinc-100">
       <div className="container mx-auto px-5 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14 items-start">
           <motion.div
@@ -39,16 +39,16 @@ export default function SocialProof() {
             <h2 className="text-3xl md:text-5xl font-bold mt-4 mb-5 text-display">
               Marcas que já confiam no nosso trabalho
             </h2>
-            <p className="text-white/55 leading-relaxed">
+            <p className="text-zinc-600 leading-relaxed">
               Trabalhamos com negócios que precisam de uma presença digital mais clara, profissional e preparada para atrair clientes.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8">
               {highlights.map((item) => (
-                <div key={item.value} className="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <div key={item.value} className="bg-zinc-50 border border-zinc-200 rounded-2xl p-4">
                   <div className="text-[#f27d26] mb-3">{item.icon}</div>
-                  <p className="font-black text-white leading-tight">{item.value}</p>
-                  <p className="text-xs text-white/45 mt-1">{item.label}</p>
+                  <p className="font-black text-zinc-950 leading-tight">{item.value}</p>
+                  <p className="text-xs text-zinc-500 mt-1">{item.label}</p>
                 </div>
               ))}
             </div>
@@ -62,14 +62,14 @@ export default function SocialProof() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
-                className="bg-white text-zinc-950 rounded-3xl p-6 shadow-xl shadow-black/20"
+                className="bg-zinc-950 text-white rounded-3xl p-6 shadow-xl shadow-zinc-200"
               >
                 <div className="w-11 h-11 rounded-2xl bg-[#f27d26]/10 text-[#f27d26] flex items-center justify-center mb-6">
                   <BadgeCheck className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-black mb-2">{proof.name}</h3>
                 <p className="text-sm font-bold text-[#f27d26] mb-4">{proof.area}</p>
-                <p className="text-sm text-zinc-600 leading-relaxed">{proof.detail}</p>
+                <p className="text-sm text-white/60 leading-relaxed">{proof.detail}</p>
               </motion.div>
             ))}
           </div>
