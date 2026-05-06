@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2, TrendingUp, Zap, Target } from 'lucide-react';
 
 const benefits = [

@@ -52,48 +52,48 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" className="py-24 bg-black">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
+    <section id="contacto" className="py-16 md:py-24 bg-black">
+      <div className="container mx-auto px-5 md:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
           <div>
             <span className="text-[#f27d26] font-bold tracking-widest uppercase text-xs">Contacto</span>
-            <h2 className="text-4xl md:text-6xl font-bold mt-4 mb-8 text-display">Vamos Conversar</h2>
-            <p className="text-white/60 text-lg mb-12">
+            <h2 className="text-4xl md:text-6xl font-bold mt-4 mb-6 md:mb-8 text-display">Vamos Conversar</h2>
+            <p className="text-white/60 text-base md:text-lg mb-10 md:mb-12 leading-relaxed">
               Tem um projecto em mente ou simplesmente quer saber mais sobre como podemos ajudar? A nossa equipa está pronta para o ouvir.
             </p>
 
-            <div className="space-y-8">
+            <div className="space-y-6 md:space-y-8">
               <div className="flex items-center gap-6 group">
-                <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center group-hover:bg-[#f27d26]/20 transition-colors">
+                <div className="w-12 h-12 md:w-14 md:h-14 shrink-0 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center group-hover:bg-[#f27d26]/20 transition-colors">
                   <Mail className="w-6 h-6 text-[#f27d26]" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-bold text-white/40 uppercase">E-mail</p>
-                  <p className="text-lg font-bold">akademictv1@gmail.com</p>
+                  <p className="text-base md:text-lg font-bold break-all">akademictv1@gmail.com</p>
                 </div>
               </div>
               <div className="flex items-center gap-6 group">
-                <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center group-hover:bg-[#f27d26]/20 transition-colors">
+                <div className="w-12 h-12 md:w-14 md:h-14 shrink-0 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center group-hover:bg-[#f27d26]/20 transition-colors">
                   <Phone className="w-6 h-6 text-[#f27d26]" />
                 </div>
                 <div>
                   <p className="text-xs font-bold text-white/40 uppercase">Telefone / WhatsApp</p>
-                  <p className="text-lg font-bold">+258 86 148 1573</p>
+                  <p className="text-base md:text-lg font-bold">+258 86 148 1573</p>
                 </div>
               </div>
               <div className="flex items-center gap-6 group">
-                <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center group-hover:bg-[#f27d26]/20 transition-colors">
+                <div className="w-12 h-12 md:w-14 md:h-14 shrink-0 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center group-hover:bg-[#f27d26]/20 transition-colors">
                   <MapPin className="w-6 h-6 text-[#f27d26]" />
                 </div>
                 <div>
                   <p className="text-xs font-bold text-white/40 uppercase">Localização</p>
-                  <p className="text-lg font-bold">Chimoio, Moçambique</p>
+                  <p className="text-base md:text-lg font-bold">Chimoio, Moçambique</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="p-8 md:p-12 glass rounded-[3rem] relative overflow-hidden">
+          <div className="p-6 md:p-12 bg-white text-zinc-950 border border-white/20 shadow-2xl shadow-black/30 rounded-[2rem] md:rounded-[3rem] relative overflow-hidden">
             {status === 'SUCCESS' ? (
               <motion.div 
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -104,12 +104,12 @@ export default function Contact() {
                   <CheckCircle2 className="w-10 h-10 text-[#f27d26]" />
                 </div>
                 <h3 className="text-3xl font-bold mb-4">Mensagem Enviada!</h3>
-                <p className="text-white/60 mb-8 max-w-sm">
+                <p className="text-zinc-600 mb-8 max-w-sm">
                   Obrigado pelo seu contacto. A nossa equipa irá analisar o seu pedido e responder o mais breve possível.
                 </p>
                 <button 
                   onClick={() => setStatus('IDLE')}
-                  className="px-8 py-3 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-colors text-sm font-bold uppercase tracking-widest"
+                  className="px-8 py-3 bg-zinc-950 text-white rounded-full hover:bg-[#f27d26] transition-colors text-sm font-bold uppercase tracking-widest"
                 >
                   Enviar outra mensagem
                 </button>
@@ -118,17 +118,17 @@ export default function Contact() {
               <form className="space-y-6" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-white/70 uppercase ml-2">Nome</label>
+                    <label className="text-sm font-bold text-zinc-700 uppercase ml-2">Nome</label>
                     <input 
                       required
                       name="name"
                       type="text" 
                       placeholder="Seu nome"
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-[#f27d26]/50 focus:outline-none transition-all"
+                      className="w-full bg-zinc-50 border border-zinc-200 text-zinc-950 placeholder:text-zinc-400 rounded-2xl px-5 md:px-6 py-4 focus:border-[#f27d26]/60 focus:bg-white focus:outline-none transition-all"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-white/70 uppercase ml-2">E-mail</label>
+                    <label className="text-sm font-bold text-zinc-700 uppercase ml-2">E-mail</label>
                     <input 
                       required
                       name="email"
@@ -136,27 +136,27 @@ export default function Contact() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="email@exemplo.com"
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-[#f27d26]/50 focus:outline-none transition-all"
+                      className="w-full bg-zinc-50 border border-zinc-200 text-zinc-950 placeholder:text-zinc-400 rounded-2xl px-5 md:px-6 py-4 focus:border-[#f27d26]/60 focus:bg-white focus:outline-none transition-all"
                     />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-white/70 uppercase ml-2">Objectivo</label>
-                  <select name="objective" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-[#f27d26]/50 focus:outline-none transition-all appearance-none">
-                    <option className="bg-zinc-900">Marketing Digital</option>
-                    <option className="bg-zinc-900">Criação de Conteúdo</option>
-                    <option className="bg-zinc-900">Web Design</option>
-                    <option className="bg-zinc-900">Consultoria</option>
+                  <label className="text-sm font-bold text-zinc-700 uppercase ml-2">Objectivo</label>
+                  <select name="objective" className="w-full bg-zinc-50 border border-zinc-200 text-zinc-950 rounded-2xl px-5 md:px-6 py-4 focus:border-[#f27d26]/60 focus:bg-white focus:outline-none transition-all appearance-none">
+                    <option>Marketing Digital</option>
+                    <option>Criação de Conteúdo</option>
+                    <option>Web Design</option>
+                    <option>Consultoria</option>
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-white/70 uppercase ml-2">Mensagem</label>
+                  <label className="text-sm font-bold text-zinc-700 uppercase ml-2">Mensagem</label>
                   <textarea 
                     required
                     name="message"
                     rows={4}
                     placeholder="Conte-nos sobre o seu projecto..."
-                    className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:border-[#f27d26]/50 focus:outline-none transition-all resize-none"
+                    className="w-full bg-zinc-50 border border-zinc-200 text-zinc-950 placeholder:text-zinc-400 rounded-2xl px-5 md:px-6 py-4 focus:border-[#f27d26]/60 focus:bg-white focus:outline-none transition-all resize-none"
                   />
                 </div>
                 
@@ -178,7 +178,7 @@ export default function Contact() {
                 </motion.button>
                 
                 {status === 'ERROR' && (
-                  <p className="text-red-500 text-sm italic text-center mt-4">
+                  <p className="text-red-600 text-sm italic text-center mt-4">
                     Ocorreu um erro ao enviar. Por favor, tente novamente ou use o WhatsApp.
                   </p>
                 )}

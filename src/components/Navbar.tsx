@@ -54,7 +54,10 @@ export default function Navbar() {
               {link.name}
             </a>
           ))}
-          <button className="px-6 py-2 bg-white text-black text-sm font-bold rounded-full hover:bg-[#f27d26] hover:text-white transition-all">
+          <button
+            onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
+            className="px-6 py-2 bg-white text-black text-sm font-bold rounded-full hover:bg-[#f27d26] hover:text-white transition-all"
+          >
             Falar Connosco
           </button>
         </div>

@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Trust from './components/Trust';
+import SocialProof from './components/SocialProof';
 import Services from './components/Services';
 import VideoInsights from './components/VideoInsights';
 import WhyChoose from './components/WhyChoose';
@@ -19,6 +20,7 @@ function HomePage() {
       <main>
         <Hero />
         <Trust />
+        <SocialProof />
         <Services />
         <VideoInsights />
         <WhyChoose />
