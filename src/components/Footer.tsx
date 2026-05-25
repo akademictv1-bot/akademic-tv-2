@@ -60,6 +60,20 @@ export default function Footer() {
           </div>
 
           <div>
+            <h4 className="text-sm font-bold uppercase tracking-widest mb-8">Localização</h4>
+            <ul className="space-y-3 text-white/50 text-sm">
+              <li className="flex items-start gap-2">
+                <span className="text-[#f27d26] mt-1">•</span>
+                <span>Chimoio, Manica<br/>Moçambique</span>
+              </li>
+              <li className="pt-2 border-t border-white/10">
+                <span className="text-white/40 text-xs uppercase tracking-widest">Especialidades:</span>
+                <p className="text-white/50 text-xs mt-2">Marketing Digital • Design • Desenvolvimento Web • Automação • SEO</p>
+              </li>
+            </ul>
+          </div>
+
+          <div>
             <h4 className="text-sm font-bold uppercase tracking-widest mb-8">Newsletter</h4>
             <p className="text-white/40 text-sm mb-6">Subscreva para receber dicas de marketing e insights do mercado moçambicano.</p>
             <form onSubmit={handleNewsletterSubmit} className="relative">
@@ -83,7 +97,7 @@ export default function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between pt-12 border-t border-white/5 gap-6">
           <p className="text-white/20 text-sm">
-            © 2024 Akademic TV. Todos os direitos reservados. Feito com ❤️ em Chimoio.
+            © 2026 Akademic TV. Todos os direitos reservados. Agência Digital de Marketing e Design sediada em Chimoio, Manica, Moçambique.
           </p>
           <div className="flex gap-8 text-xs font-bold uppercase tracking-tighter text-white/20">
             <Link to="/privacidade" className="hover:text-white/50">Privacidade</Link>

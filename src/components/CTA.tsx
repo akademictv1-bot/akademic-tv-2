@@ -21,7 +21,7 @@ export default function CTA() {
         <div className="absolute inset-0 z-0">
           <img 
             src="https://images.unsplash.com/photo-1557682250-33bd709cbe85?q=80&w=2029&auto=format&fit=crop" 
-            alt="Professional Background"
+            alt="Profissional de marketing digital trabalhando em estratégia de crescimento empresarial"
             className="w-full h-full object-cover opacity-40 mix-blend-overlay"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/80" />

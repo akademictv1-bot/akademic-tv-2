@@ -78,6 +78,17 @@ export default function Hero() {
 
   return (
     <section id="inicio" className="relative h-screen w-full overflow-hidden flex items-center justify-center">
+      {/* Semantic Image Elements for SEO */}
+      {backgrounds.map((bg, i) => (
+        <img 
+          key={`bg-${i}`}
+          src={bg.url} 
+          alt={`${bg.title} - Serviços de marketing digital e design da Akademic TV`}
+          className="hidden"
+          loading="lazy"
+        />
+      ))}
+      
       {/* Dynamic Background */}
       <div className="absolute inset-0 z-0 bg-black">
         <AnimatePresence>
@@ -109,7 +120,14 @@ export default function Hero() {
           <span className="inline-block px-4 py-1.5 mb-6 rounded-full glass text-xs font-semibold tracking-widest uppercase text-white/70">
             Agência Digital de Chimoio, Moçambique
           </span>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-display mb-8 text-gradient">
+          
+          {/* Semantic H1 for SEO */}
+          <h1 className="sr-only">
+            Akademic TV - Soluções Digitais Inteligentes para Marketing, Design e Automação
+          </h1>
+          
+          {/* Visual H1 with Animations */}
+          <div className="text-4xl md:text-6xl lg:text-7xl font-bold text-display mb-8 text-gradient">
             <Typewriter 
               text="Ajudamos negócios" 
               keyProp="fixed-1"
@@ -132,7 +150,7 @@ export default function Hero() {
                 delay={0.8}
               />
             </span>
-          </h1>
+          </div>
           <p className="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-12">
             Transformamos marcas através de estratégia, design de elite e tecnologia de ponta. O seu crescimento é a nossa única métrica de sucesso.
           </p>
