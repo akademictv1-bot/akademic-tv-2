@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Instagram, Facebook, Youtube, Linkedin, ArrowUp } from 'lucide-react';
+import { Instagram, Facebook, Youtube, Linkedin, ArrowUp, Mail, Phone, MapPin } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import Logo from './Logo';
 
@@ -36,7 +36,7 @@ export default function Footer() {
               <a href="https://www.instagram.com/akademictv1/" target="_blank" rel="noreferrer" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-[#f27d26] hover:text-white transition-all">
                 <Instagram className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-[#f27d26] hover:text-white transition-all">
+              <a href="https://facebook.com/akademictv" target="_blank" rel="noreferrer" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-[#f27d26] hover:text-white transition-all">
                 <Facebook className="w-5 h-5" />
               </a>
               <a href="https://www.youtube.com/@AkademicTv" target="_blank" rel="noreferrer" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-[#f27d26] hover:text-white transition-all">
@@ -60,15 +60,33 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-widest mb-8">Localização</h4>
-            <ul className="space-y-3 text-white/50 text-sm">
-              <li className="flex items-start gap-2">
-                <span className="text-[#f27d26] mt-1">•</span>
+            <h4 className="text-sm font-bold uppercase tracking-widest mb-8">Contactos</h4>
+            <ul className="space-y-4 text-white/50 text-sm">
+              <li>
+                <a href="mailto:akademictv1@gmail.com" className="flex items-center gap-3 hover:text-[#f27d26] transition-colors group">
+                  <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center group-hover:bg-[#f27d26]/20 transition-colors">
+                    <Mail className="w-4 h-4 text-[#f27d26]" />
+                  </div>
+                  <span className="break-all">akademictv1@gmail.com</span>
+                </a>
+              </li>
+              <li>
+                <a href="tel:+258861481573" className="flex items-center gap-3 hover:text-[#f27d26] transition-colors group">
+                  <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center group-hover:bg-[#f27d26]/20 transition-colors">
+                    <Phone className="w-4 h-4 text-[#f27d26]" />
+                  </div>
+                  <span>+258 86 148 1573</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <div className="w-9 h-9 bg-white/5 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                  <MapPin className="w-4 h-4 text-[#f27d26]" />
+                </div>
                 <span>Chimoio, Manica<br/>Moçambique</span>
               </li>
-              <li className="pt-2 border-t border-white/10">
+              <li className="pt-4 border-t border-white/10">
                 <span className="text-white/40 text-xs uppercase tracking-widest">Especialidades:</span>
-                <p className="text-white/50 text-xs mt-2">Marketing Digital • Design • Desenvolvimento Web • Automação • SEO</p>
+                <p className="text-white/50 text-xs mt-2 leading-relaxed">Marketing Digital • Design • Desenvolvimento Web • Automação • SEO</p>
               </li>
             </ul>
           </div>

@@ -2,15 +2,16 @@ import type React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Trust from './components/Trust';
 import SocialProof from './components/SocialProof';
 import Services from './components/Services';
 import VideoInsights from './components/VideoInsights';
 import WhyChoose from './components/WhyChoose';
 import Process from './components/Process';
+import FAQ from './components/FAQ';
 import CTA from './components/CTA';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import WhatsAppFloat from './components/WhatsAppFloat';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfUse from './components/TermsOfUse';
 
@@ -28,10 +29,10 @@ function HomePage() {
   return (
     <SiteLayout offsetTop={false}>
       <Hero />
-      <Trust />
-      <SocialProof />
       <VideoInsights />
+      <FAQ />
       <CTA />
+      <SocialProof />
     </SiteLayout>
   );
 }
@@ -41,6 +42,7 @@ function ServicesPage() {
     <SiteLayout>
       <Services />
       <Process />
+      <FAQ />
       <CTA />
     </SiteLayout>
   );
@@ -96,6 +98,7 @@ export default function App() {
           <Route path="/privacidade" element={<PrivacyPolicy />} />
           <Route path="/termos" element={<TermsOfUse />} />
         </Routes>
+        <WhatsAppFloat />
       </div>
     </Router>
   );

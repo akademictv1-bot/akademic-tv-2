@@ -29,10 +29,10 @@ export default function Navbar() {
       }}
       className="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-white/5"
     >
-      <div className="container mx-auto px-6 h-20 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group">
-          <Logo className="w-12 h-12 transition-transform group-hover:scale-110" />
-          <span className="font-bold text-xl tracking-tighter uppercase">Akademic <span className="text-[#f27d26]">TV</span></span>
+      <div className="container mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2 md:gap-3 group shrink-0 min-w-0">
+          <Logo className="w-10 h-10 md:w-12 md:h-12 transition-transform group-hover:scale-110 shrink-0" />
+          <span className="font-bold text-base md:text-xl tracking-tighter uppercase truncate">Akademic <span className="text-[#f27d26]">TV</span></span>
         </Link>
 
         {/* Desktop Nav */}
@@ -65,33 +65,41 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {isOpen && (
         <motion.div 
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute top-20 left-0 w-full bg-black/95 backdrop-blur-xl border-b border-white/10 md:hidden flex flex-col p-6 gap-6"
+          exit={{ opacity: 0, y: -16 }}
+          className="absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-b border-white/10 md:hidden flex flex-col p-6 gap-6 z-50 max-h-[calc(100vh-4rem)] overflow-y-auto"
         >
           {navLinks.map((link) => (
             <NavLink 
               key={link.name} 
               to={link.to}
-              onClick={() => {
-                setIsOpen(false);
-              }}
+              onClick={() => setIsOpen(false)}
               className={({ isActive }) =>
-                `text-2xl font-bold transition-colors ${isActive ? 'text-[#f27d26]' : 'hover:text-[#f27d26]'}`
+                `text-xl md:text-2xl font-bold transition-colors ${isActive ? 'text-[#f27d26]' : 'text-white/80 hover:text-white'}`
               }
             >
               {link.name}
             </NavLink>
           ))}
-          <div className="flex gap-6 mt-4">
+          <Link
+            to="/contacto"
+            onClick={() => setIsOpen(false)}
+            className="w-full py-4 bg-[#f27d26] text-white font-black rounded-2xl text-center text-sm uppercase tracking-widest"
+          >
+            Falar Connosco
+          </Link>
+          <div className="flex gap-6 pt-2">
             <a href="https://www.instagram.com/akademictv1/" target="_blank" rel="noreferrer" className="hover:text-white transition-all">
               <Instagram className="w-6 h-6 text-white/50 hover:text-white" />
             </a>
-            <Facebook className="w-6 h-6 text-white/50" />
+            <a href="https://facebook.com/akademictv" target="_blank" rel="noreferrer" className="hover:text-white transition-all">
+              <Facebook className="w-6 h-6 text-white/50 hover:text-white" />
+            </a>
             <a href="https://www.youtube.com/@AkademicTv" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
               <Youtube className="w-6 h-6 text-white/50 hover:text-white" />
             </a>
-            <a href="https://www.linkedin.com/posts/akademic-tv_akademic-tv-linkedin-activity-7456990865270403072-ywuO?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEpj7X0Bpbdm6z7dIJIo3d3gJvsxjdQ-F3w" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+            <a href="https://www.linkedin.com/company/akademic-tv" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
               <Linkedin className="w-6 h-6 text-white/50 hover:text-white" />
             </a>
           </div>

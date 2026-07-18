@@ -2,19 +2,19 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
 
+const WEBHOOK_URL = 'https://hook.us2.make.com/dbiqxwr7hrwhrhi9ap6i8zwd3l64woun';
+
 export default function Contact() {
   const [status, setStatus] = useState<'IDLE' | 'SUBMITTING' | 'SUCCESS' | 'ERROR'>('IDLE');
   const [email, setEmail] = useState('');
 
   useEffect(() => {
-    // Check if there's a stored email to prefill
     const prefillEmail = sessionStorage.getItem('prefillEmail');
     if (prefillEmail) {
       setEmail(prefillEmail);
-      sessionStorage.removeItem('prefillEmail'); // Clear after use
+      sessionStorage.removeItem('prefillEmail');
     }
 
-    // Listen for custom events (if user enters email and clicks while on same page)
     const handlePrefillUpdate = (e: any) => {
       setEmail(e.detail);
     };
@@ -26,19 +26,22 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('SUBMITTING');
-    
+
     const form = e.currentTarget;
-    const formData = new FormData(form);
-    
+    const data = {
+      nome: (form.elements.namedItem('nome') as HTMLInputElement).value,
+      email: (form.elements.namedItem('email') as HTMLInputElement).value,
+      telefone: (form.elements.namedItem('telefone') as HTMLInputElement).value,
+      service: (form.elements.namedItem('service') as HTMLSelectElement).value,
+    };
+
     try {
-      const response = await fetch('https://formspree.io/f/mjglyoow', {
+      const response = await fetch(WEBHOOK_URL, {
         method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
+        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/json' },
       });
-      
+
       if (response.ok) {
         setStatus('SUCCESS');
         form.reset();
@@ -46,7 +49,7 @@ export default function Contact() {
       } else {
         setStatus('ERROR');
       }
-    } catch (error) {
+    } catch {
       setStatus('ERROR');
     }
   };
@@ -103,9 +106,9 @@ export default function Contact() {
                 <div className="w-20 h-20 bg-[#f27d26]/20 rounded-full flex items-center justify-center mb-6">
                   <CheckCircle2 className="w-10 h-10 text-[#f27d26]" />
                 </div>
-                <h3 className="text-3xl font-bold mb-4">Mensagem Enviada!</h3>
+                <h3 className="text-3xl font-bold mb-4">Obrigado!</h3>
                 <p className="text-zinc-600 mb-8 max-w-sm">
-                  Obrigado pelo seu contacto. A nossa equipa irá analisar o seu pedido e responder o mais breve possível.
+                  Entraremos em contacto em breve.
                 </p>
                 <button 
                   onClick={() => setStatus('IDLE')}
@@ -119,20 +122,20 @@ export default function Contact() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="text-sm font-bold text-zinc-700 uppercase ml-2">Nome</label>
-                    <input 
+                    <input
                       required
-                      name="name"
-                      type="text" 
+                      name="nome"
+                      type="text"
                       placeholder="Seu nome"
                       className="w-full bg-zinc-50 border border-zinc-200 text-zinc-950 placeholder:text-zinc-400 rounded-2xl px-5 md:px-6 py-4 focus:border-[#f27d26]/60 focus:bg-white focus:outline-none transition-all"
                     />
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-bold text-zinc-700 uppercase ml-2">E-mail</label>
-                    <input 
+                    <input
                       required
                       name="email"
-                      type="email" 
+                      type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="email@exemplo.com"
@@ -141,23 +144,27 @@ export default function Contact() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-zinc-700 uppercase ml-2">Objectivo</label>
-                  <select name="objective" className="w-full bg-zinc-50 border border-zinc-200 text-zinc-950 rounded-2xl px-5 md:px-6 py-4 focus:border-[#f27d26]/60 focus:bg-white focus:outline-none transition-all appearance-none">
-                    <option>Marketing Digital</option>
-                    <option>Criação de Conteúdo</option>
-                    <option>Web Design</option>
-                    <option>Consultoria</option>
-                  </select>
+                  <label className="text-sm font-bold text-zinc-700 uppercase ml-2">Telefone</label>
+                  <input
+                    required
+                    name="telefone"
+                    type="tel"
+                    placeholder="+258 00 000 0000"
+                    className="w-full bg-zinc-50 border border-zinc-200 text-zinc-950 placeholder:text-zinc-400 rounded-2xl px-5 md:px-6 py-4 focus:border-[#f27d26]/60 focus:bg-white focus:outline-none transition-all"
+                  />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-zinc-700 uppercase ml-2">Mensagem</label>
-                  <textarea 
+                  <label className="text-sm font-bold text-zinc-700 uppercase ml-2">Serviço</label>
+                  <select
                     required
-                    name="message"
-                    rows={4}
-                    placeholder="Conte-nos sobre o seu projecto..."
-                    className="w-full bg-zinc-50 border border-zinc-200 text-zinc-950 placeholder:text-zinc-400 rounded-2xl px-5 md:px-6 py-4 focus:border-[#f27d26]/60 focus:bg-white focus:outline-none transition-all resize-none"
-                  />
+                    name="service"
+                    className="w-full bg-zinc-50 border border-zinc-200 text-zinc-950 rounded-2xl px-5 md:px-6 py-4 focus:border-[#f27d26]/60 focus:bg-white focus:outline-none transition-all appearance-none"
+                  >
+                    <option value="">Seleccione um serviço</option>
+                    <option value="1. SEO e Tráfego Pago">SEO e Tráfego Pago</option>
+                    <option value="2. Desenvolvimento de Sistemas">Desenvolvimento de Sistemas</option>
+                    <option value="3. Consultoria de Marketing">Consultoria de Marketing</option>
+                  </select>
                 </div>
                 
                 <motion.button

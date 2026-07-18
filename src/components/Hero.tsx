@@ -6,25 +6,25 @@ import { Link } from 'react-router-dom';
 const backgrounds = [
   {
     type: 'image',
-    url: 'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070&auto=format&fit=crop',
+    url: 'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070&auto=format&fit=crop&fm=webp',
     title: 'Marketing Digital',
     dynamicText: 'universo digital.'
   },
   {
     type: 'image',
-    url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop',
+    url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop&fm=webp',
     title: 'Web Analytics',
     dynamicText: 'mercado global.'
   },
   {
     type: 'image',
-    url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop',
+    url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop&fm=webp',
     title: 'Desenvolvimento',
     dynamicText: 'topo do Google.'
   },
   {
     type: 'image',
-    url: 'https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1964&auto=format&fit=crop',
+    url: 'https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1964&auto=format&fit=crop&fm=webp',
     title: 'Design Criativo',
     dynamicText: 'sucesso total.'
   }
@@ -86,6 +86,7 @@ export default function Hero() {
           alt={`${bg.title} - Serviços de marketing digital e design da Akademic TV`}
           className="hidden"
           loading="lazy"
+          decoding="async"
         />
       ))}
       
@@ -111,7 +112,7 @@ export default function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 text-center">
+      <div className="relative z-10 container mx-auto px-6 text-center pt-16 md:pt-0">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
